@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruang Latihan — Bahasa Indonesia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{
+  --paper:#FAF6EC;
+  --paper-2:#F2ECDC;
+  --line:#DED2AE;
+  --ink:#1C2C4C;
+  --ink-soft:#48597E;
+  --red:#AE3B32;
+  --gold:#B0862C;
+  --good:#2E6B4F;
+  --text:#221F19;
+  --text-soft:#6B6455;
+  --radius:2px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  background-image:
+    linear-gradient(var(--paper) 0%, var(--paper) 100%);
+  color:var(--text);
+  font-family:'IBM Plex Sans', sans-serif;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(28,44,76,0.045) 28px);
+  pointer-events:none;
+  z-index:0;
+}
+#app{position:relative; z-index:1; max-width:900px; margin:0 auto; padding:20px 18px 80px;}
+h1,h2,h3{font-family:'Fraunces', serif; font-weight:700; margin:0 0 6px; color:var(--ink);}
+a{color:inherit;}
+.eyebrow{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-soft); font-weight:600;
+}
+.card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px;
+  position:relative;
+}
+.card + .card{margin-top:16px;}
+button{
+  font-family:'IBM Plex Sans', sans-serif;
+  cursor:pointer; border:none; border-radius:var(--radius);
+  font-weight:600; font-size:14px;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+button:active{transform:translateY(1px);}
+.btn-primary{
+  background:var(--ink); color:var(--paper);
+  padding:12px 22px; letter-spacing:.02em;
+}
+.btn-primary:hover{background:#141f38;}
+.btn-primary:disabled{background:#9aa3b5; cursor:not-allowed;}
+.btn-ghost{
+  background:transparent; color:var(--ink-soft);
+  border:1px solid var(--line); padding:10px 18px;
+}
+.btn-ghost:hover{border-color:var(--ink-soft); color:var(--ink);}
+.btn-danger{background:transparent; color:var(--red); border:1px solid var(--red); padding:6px 12px; font-size:12px;}
+input[type=text], input[type=number], textarea{
+  font-family:'IBM Plex Sans', sans-serif;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:11px 13px; font-size:15px; color:var(--text);
+  width:100%;
+}
+input:focus, textarea:focus, button:focus-visible{
+  outline:2px solid var(--gold); outline-offset:2px;
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 2px 22px; border-bottom:1px solid var(--line); margin-bottom:22px;
+  flex-wrap:wrap; gap:10px;
+}
+.brand{display:flex; align-items:center; gap:10px;}
+.brand-mark{
+  width:34px; height:34px; border:1.5px solid var(--ink); border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Fraunces', serif; font-weight:700; font-size:15px; color:var(--ink);
+  flex-shrink:0;
+}
+.brand-name{font-family:'Fraunces', serif; font-weight:700; font-size:17px; color:var(--ink); line-height:1.1;}
+.brand-sub{font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--text-soft); letter-spacing:.06em;}
+.nav{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+.nav button{background:transparent; color:var(--ink-soft); padding:7px 12px; font-size:13px;}
+.nav button.active{color:var(--ink); background:var(--paper-2); border-radius:var(--radius);}
+.who{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-soft); margin-right:4px;}
+.dot{width:7px; height:7px; border-radius:50%; background:var(--good); box-shadow:0 0 0 3px rgba(46,107,79,.15); flex-shrink:0;}
+
+/* ---------- login ---------- */
+.login-wrap{
+  min-height:80vh; display:flex; align-items:center; justify-content:center;
+}
+.login-card{
+  max-width:420px; width:100%; text-align:center;
+  padding:44px 32px;
+}
+.login-card .brand-mark{margin:0 auto 16px; width:52px; height:52px; font-size:22px;}
+.login-card p{color:var(--text-soft); font-size:14.5px; line-height:1.55; margin:10px 0 24px;}
+.login-card input{text-align:center; font-size:16px; margin-bottom:12px;}
+.privacy-note{
+  font-size:11.5px; color:var(--text-soft); margin-top:16px; line-height:1.5;
+  border-top:1px dashed var(--line); padding-top:14px;
+}
+
+/* ---------- quiz list ---------- */
+.quiz-grid{display:grid; gap:14px;}
+.quiz-card{display:flex; align-items:center; gap:16px;}
+.quiz-num{
+  font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--gold);
+  border:1px solid var(--line); border-radius:50%;
+  width:40px; height:40px; display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; font-weight:600;
+}
+.quiz-info{flex:1; min-width:0;}
+.quiz-info h3{font-size:17px; margin-bottom:3px;}
+.quiz-meta{font-size:12.5px; color:var(--text-soft); font-family:'IBM Plex Mono', monospace;}
+.quiz-actions{display:flex; gap:8px; flex-shrink:0;}
+
+/* ---------- LJK bubble options ---------- */
+.passage{
+  background:var(--paper); border-left:3px solid var(--gold);
+  padding:16px 18px; font-size:14.5px; line-height:1.7; color:var(--ink-soft);
+  white-space:pre-wrap; margin-bottom:18px; font-family:'IBM Plex Sans';
+}
+.qhead{display:flex; align-items:baseline; gap:10px; margin-bottom:14px;}
+.qnum{font-family:'Fraunces',serif; font-weight:700; font-size:26px; color:var(--ink); line-height:1;}
+.qtext{font-size:16.5px; line-height:1.55; font-weight:500;}
+.options{display:flex; flex-direction:column; gap:10px; margin-top:16px;}
+.opt{
+  display:flex; align-items:center; gap:13px;
+  padding:12px 14px; border:1px solid var(--line); border-radius:var(--radius);
+  cursor:pointer; background:var(--paper);
+}
+.opt:hover{border-color:var(--ink-soft);}
+.opt.selected{border-color:var(--ink); background:#EFE9D8;}
+.bubble{
+  width:26px; height:26px; border-radius:50%; border:1.5px solid var(--ink);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:var(--ink);
+}
+.opt.selected .bubble{background:var(--ink); color:var(--paper);}
+.opt-text{font-size:14.5px; line-height:1.5;}
+
+.reviewed .opt{cursor:default;}
+.opt.correct-ans{border-color:var(--good); background:#E7F0EA;}
+.opt.correct-ans .bubble{background:var(--good); border-color:var(--good); color:#fff;}
+.opt.wrong-ans{border-color:var(--red); background:#F5E7E5;}
+.opt.wrong-ans .bubble{background:var(--red); border-color:var(--red); color:#fff;}
+
+.quiz-toolbar{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:22px; gap:10px; flex-wrap:wrap;
+}
+.progress-track{height:5px; background:var(--line); border-radius:3px; overflow:hidden; margin:16px 0;}
+.progress-fill{height:100%; background:var(--ink); transition:width .25s ease;}
+.jumpgrid{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px;}
+.jumpbtn{
+  width:30px; height:30px; font-family:'IBM Plex Mono', monospace; font-size:11px;
+  border:1px solid var(--line); background:var(--paper); color:var(--text-soft); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;
+}
+.jumpbtn.answered{border-color:var(--gold); color:var(--gold); font-weight:700;}
+.jumpbtn.current{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+
+/* ---------- results / stamp ---------- */
+.stamp-wrap{display:flex; justify-content:center; margin:14px 0 26px;}
+.stamp{
+  width:150px; height:150px; border-radius:50%;
+  border:3px double var(--red);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  transform:rotate(-7deg); color:var(--red);
+  font-family:'IBM Plex Mono', monospace;
+}
+.stamp .score-num{font-family:'Fraunces', serif; font-size:40px; font-weight:700; line-height:1;}
+.stamp .score-label{font-size:10px; letter-spacing:.14em; text-transform:uppercase; margin-top:4px;}
+.result-summary{display:flex; justify-content:center; gap:26px; text-align:center; margin-bottom:22px; flex-wrap:wrap;}
+.result-summary div{font-family:'IBM Plex Mono', monospace;}
+.result-summary .big{font-family:'Fraunces', serif; font-size:22px; color:var(--ink); font-weight:700;}
+.result-summary .lbl{font-size:11px; color:var(--text-soft); letter-spacing:.06em; text-transform:uppercase;}
+.review-item{border-top:1px solid var(--line); padding:16px 0;}
+.review-item:first-child{border-top:none;}
+.your-ans, .correct-tag{font-family:'IBM Plex Mono', monospace; font-size:12px; margin-top:6px;}
+.your-ans.wrong{color:var(--red);}
+.your-ans.right{color:var(--good);}
+
+/* ---------- leaderboard ---------- */
+table{width:100%; border-collapse:collapse; font-size:14px;}
+th{
+  text-align:left; font-family:'IBM Plex Mono', monospace; font-size:10.5px;
+  text-transform:uppercase; letter-spacing:.08em; color:var(--text-soft);
+  border-bottom:1px solid var(--line); padding:8px 8px;
+}
+td{padding:10px 8px; border-bottom:1px solid var(--line);}
+tr:last-child td{border-bottom:none;}
+.rank{font-family:'IBM Plex Mono', monospace; color:var(--gold); font-weight:700;}
+.rank.top{color:var(--red);}
+
+/* ---------- upload ---------- */
+.dropzone{
+  border:2px dashed var(--line); border-radius:var(--radius);
+  padding:38px 20px; text-align:center; cursor:pointer;
+  transition:border-color .15s ease, background .15s ease;
+}
+.dropzone.drag{border-color:var(--ink); background:var(--paper);}
+.dropzone p{color:var(--text-soft); font-size:13.5px; margin:6px 0 0;}
+.step-label{
+  font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--gold);
+  letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px;
+}
+.pill-row{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0;}
+.pill{
+  padding:8px 16px; border:1px solid var(--line); border-radius:20px; font-size:13px; cursor:pointer;
+  font-family:'IBM Plex Mono', monospace;
+}
+.pill.selected{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+.spinner{
+  width:18px; height:18px; border:2px solid var(--line); border-top-color:var(--ink);
+  border-radius:50%; animation:spin .8s linear infinite; display:inline-block; vertical-align:middle;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.preview-q{padding:12px 0; border-bottom:1px solid var(--line); font-size:13.5px;}
+.preview-q:last-child{border-bottom:none;}
+.preview-q .opts{color:var(--text-soft); margin-top:4px; line-height:1.6;}
+.preview-q .ans{color:var(--good); font-family:'IBM Plex Mono', monospace; font-size:11.5px; margin-top:4px;}
+
+/* ---------- visitors ---------- */
+.visitor-row{display:flex; align-items:center; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--line); font-size:13.5px;}
+.visitor-row:last-child{border-bottom:none;}
+.visitor-name{display:flex; align-items:center; gap:9px;}
+.visitor-time{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-soft);}
+.offline-dot{width:7px; height:7px; border-radius:50%; background:#C8BFA4; flex-shrink:0;}
+
+.empty{color:var(--text-soft); font-size:13.5px; text-align:center; padding:20px 0;}
+.small-muted{font-size:12px; color:var(--text-soft); margin-top:4px;}
+.err-box{background:#F5E7E5; border:1px solid var(--red); color:var(--red); padding:10px 14px; border-radius:var(--radius); font-size:13px; margin-bottom:14px;}
+.flex-between{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;}
+label.field-label{font-size:12.5px; font-weight:600; color:var(--ink-soft); display:block; margin-bottom:6px; font-family:'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:.05em;}
+.timer{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--ink-soft); background:var(--paper); border:1px solid var(--line); padding:6px 12px; border-radius:20px;}
+
+@media (max-width:520px){
+  .stamp{width:120px; height:120px;}
+  .stamp .score-num{font-size:32px;}
+  .qtext{font-size:15px;}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =========================================================
+   RUANG LATIHAN — quiz app with shared persistent storage
+   ========================================================= */
+
+const ADMIN_QUIZ_ID = "bab1-argumentasi";
+const ONLINE_WINDOW_MS = 45000;
+const HEARTBEAT_MS = 15000;
+
+/* ---------- built-in question bank: Bahasa Indonesia Bab 1 ---------- */
+const P_SINGKONG = `Singkong, jenis umbi-umbian yang cukup populer di masyarakat kini didorong besar-besaran oleh Kementerian Pertanian di sisi hilirnya. Aneka olahan dan pemasarannya telah menembus jaringan hotel ternama bersama dengan bahan pangan lokal lainnya.
+
+Tak hanya membuat kenyang, singkong juga bermanfaat bagi kesehatan, seperti menambah energi, sumber serat dan karbohidrat, memiliki antioksidan yang baik, dan menurunkan hormon tiroid. Kandungan nutrisinya berupa kalori, air, fosfor, karbohidrat, kalsium, vitamin C, protein, dan zat besi.
+
+Habitat singkong tercatat berada di beberapa wilayah di Indonesia, seperti Sumatera Utara, Lampung, Jawa Barat, Jawa Tengah, DIY, Jawa Timur, Sulawesi Selatan, dan Nusa Tenggara Timur. Data tahun 2019, luas lahan untuk menanam singkong seluas 628.305 Ha, produksi mencapai 16,35 juta ton dan meningkat menjadi 18,73 juta ton pada tahun 2020.
+
+Sumber: dinpertanpangan.demakkab.go.id`;
+
+const P_MEGATHRUST = `Gempa antarlempeng (megathrust) yang disebut bisa melanda Indonesia sedang menjadi perhatian masyarakat beberapa waktu belakangan ini. Badan Meteorologi, Klimatologi, dan Geofisika (BMKG) telah menyoroti dua wilayah yang berpotensi terjadi gempa megathrust, yakni Selat Sunda dan Mentawai-Siberut. Gempa megathrust, menurut keterangan BMKG, bukanlah fenomena yang baru terjadi, namun sudah ada sejak lama.
+
+Keberadaan zona megathrust Selat Sunda dan Mentawai-Siberut diperkirakan sebagai area kekosongan gempa besar (seismic gap) yang sudah berlangsung selama ratusan tahun. Seismic gap megathrust Selat Sunda potensinya mencapai 8,7 magnitudo dan megathrust Mentawai-Siberut potensi 8,9 magnitudo.
+
+Melansir Peta Sumber dan Bahaya Gempa dari Pusat Studi Gempa Nasional 2017, zona megathrust di Indonesia berada di zona subduksi aktif, seperti Subduksi Sunda yang mencakup Sumatra, Jawa, Bali, Lombok, dan Sumba.
+
+Sumber: Antara.com, diakses 21 Agustus 2024`;
+
+const P_PIDATO = `(1) Hadirin, hari ini merupakan momen yang sangat penting bagi kita. (2) Indonesia berhasil merdeka berkat jasa para pahlawan yang tidak gentar melawan penjajah dari bumi pertiwi tercinta. (3) Oleh karena itu, patutlah kita berterima kasih, mengenang, serta mendoakan para pahlawan kemerdekaan pada momen HUT ke-79 RI ini. (4) Bersatu dan berdoa untuk mengenang perjuangan para pahlawan muda di saat merebut kemerdekaan bangsa ini, maka sudah jelas terlintas di benak kita, bahwa semangat persatuan mereka bagaikan api yang membara begitu hebatnya, serta menyatu pada jiwa dan raga. (5) Kita harus menanamkan dan meneladani sikap nasionalisme serta patriotisme dari pahlawan kemerdekaan.
+
+Sumber: ruangguru.com, diakses 21 Agustus 2024`;
+
+const P_PIDATO2 = `(1) Hadirin, hari ini merupakan momen yang sangat penting bagi kita. (2) Indonesia berhasil merdeka berkat jasa para pahlawan yang tidak gentar melawan penjajah dari bumi pertiwi tercinta. (3) Oleh karena itu, patutlah kita menghargai, mengenang, serta mendoakan para pahlawan kemerdekaan pada momen HUT ke-79 RI ini. (4) Marilah kita bersatu dan berdoa untuk mengenang perjuangan para pahlawan muda di saat merebut kemerdekaan bangsa. (5) Perlulah bagi kita menanamkan dan meneladani sikap nasionalisme serta patriotisme dari pahlawan kemerdekaan.
+
+Sumber: Swawikanti, Kenya. 2024. Ruangguru, diakses 21 Agustus 2024`;
+
+const P_BANJIR = `Sejumlah persiapan dilakukan Pemerintah Provinsi (Pemprov) DKI Jakarta untuk menghadapi masalah banjir. Permasalahan banjir kerap menjadi langganan kala musim penghujan datang. Selain melakukan normalisasi waduk, Pemprov DKI pun mulai melakukan simulasi terkait penyaluran logistik kepada warga saat banjir. Oleh karena itu, tahun ini dapat lebih siap dalam menghadapi masalah banjir di Ibu Kota. Pemprov DKI mempelajari berdasarkan evaluasi dari musibah banjir yang terjadi pada awal tahun sebelumnya.`;
+
+const P_KPPS = `(1) Masih banyak tanda tanya pada kondisi ekstrem kematian serentak KPPS dalam Pemilu 2019. (2) Oleh karena itu, pengelolaan keresahan atas tanda tanya yang ada dalam masyarakat perlu segera diatasi. (3) Pemerintah perlu segera hadir dalam pemenuhan tanggung jawab konstitusional atas 440 jiwa pejuang Pemilu 2019 dan melindungi 3.788 jiwa sakit lainnya agar tidak kehilangan hak hidupnya. (4) Hal itu disebabkan karena alinea ke-IV UUD 1945 telah mengamanatkan bagi pemerintah untuk selalu melindungi segenap bangsa dan seluruh tumpah darah Indonesia. (5) Penanganan yang terorganisir dan tepat semoga mampu menyelamatkan lebih banyak orang dan menyelamatkan demokrasi—pemilu di Indonesia.
+
+Sumber: tatanegara.ui.ac.id, diakses 29 Agustus 2024`;
+
+const BAB1_QUESTIONS = [
+{q:"Jenis teks untuk mengemukakan ide dan gagasan yang berisi alasan, penjelasan, kritik, dan pembuktian suatu hal yang disertai fakta disebut ....",o:{A:"narasi",B:"persuasi",C:"deskripsi",D:"eksposisi",E:"argumentasi"},a:"E"},
+{q:"Berikut ini yang bukan merupakan ciri-ciri teks argumentasi, yaitu ....",o:{A:"merupakan opini yang dapat dibuktikan",B:"memiliki ide pokok dan ide penjelasan",C:"memiliki unsur subjektif yang dibatasi",D:"memiliki pendapat dan alasan yang logis",E:"merupakan hasil rekayasa atau imajinatif"},a:"E"},
+{q:"Pengambil perhatian, latar belakang isu, dan permasalahan dasar argumentasi yang akan disampaikan dalam teks argumentasi ditulis dalam bagian ....",o:{A:"pernyataan tesis",B:"tubuh karangan/argumentasi",C:"penutup/kesimpulan",D:"kalimat ajakan",E:"pendahuluan"},a:"E"},
+{q:"Data-data berupa perhitungan statistik, pendapat ahli, dan hasil analisis penulis dalam teks argumentasi ditulis dalam bagian ....",o:{A:"pendahuluan",B:"tubuh karangan/argumentasi",C:"pernyataan tesis",D:"kalimat ajakan",E:"penutup/kesimpulan"},a:"B"},
+{q:"Ringkasan, pernyataan kembali tesis, dan solusi dalam teks argumentasi ditulis dalam bagian ....",o:{A:"penegasan ulang",B:"pernyataan tesis",C:"tubuh karangan/argumentasi",D:"pendahuluan",E:"penutup/kesimpulan"},a:"A"},
+{q:"Teks argumentasi menyajikan pendapat yang diperkuat oleh data-data tepercaya dan relevan. Oleh karena itu, teks argumentasi sebaiknya ditulis dengan rumusan masalah yang bersifat ....",o:{A:"kritis, rasional, dan imajinatif",B:"puitis, denotatif, dan logis",C:"analitis, denotatif, dan puitis",D:"imajinatif, denotatif, dan logis",E:"analitis, logis, dan kritis"},a:"E"},
+{q:"Berikut ini adalah wacana yang termasuk dalam jenis teks argumentasi, kecuali ....",o:{A:"proposal",B:"teks editorial",C:"slogan",D:"teks deskripsi",E:"debat"},a:"D"},
+{passage:"Bacalah informasi pada tabel di bawah ini!\n\n1. Teks berisi opini dan data-data tervalidasi.\n2. Teks dipublikasikan di media massa.\n3. Teks ditulis menggunakan bahasa formal atau baku.\n4. Teks ditulis oleh redaksi yang mewakili citra suatu perusahaan.",q:"Wacana yang sesuai dengan ciri-ciri pada tabel adalah ....",o:{A:"teks deskripsi",B:"tajuk rencana",C:"proposal",D:"slogan",E:"teks editorial"},a:"B"},
+{q:"Berikut ini kalimat yang termasuk fakta adalah ....",o:{A:"Memang produksi beras lebih tinggi daripada kebutuhan, tetapi pemerintah butuh impor sebagai persediaan untuk mengendalikan harga di pasaran.",B:"Ketahanan pangan perlu diperkuat oleh seluruh elemen pemerintahan saat ini.",C:"Konsumsi yang besar ini membuat Indonesia tidak dapat terhindar dari upaya impor beras.",D:"Data yang ada menunjukkan tingkat konsumsi beras mencapai 94,9 kg per kapita per tahun dengan total kebutuhan mencapai 29,6 juta ton per tahun.",E:"Tingginya tingkat ketergantungan pada beras sebagai sumber karbohidrat utama menjadikan bangsa ini cukup rentan dalam hal kedaulatan pangan."},a:"D"},
+{q:"Berikut ini yang termasuk kalimat fakta adalah ....",o:{A:"Sampai saat ini, populasi mobil listrik diprediksi hanya akan berada di kisaran 5.000–10.000 unit pada tahun 2027.",B:"Dorongan kepada pelaku usaha dan pengelola fasilitas umum untuk menyediakan pos pengisian baterai perlu dilakukan.",C:"Setelah 2027, pertumbuhan kendaraan listrik akan semakin pesat, sehingga pertumbuhan pos pengisian baterai mobil akan masif.",D:"Hyundai menjadi investor pertama yang telah menyatakan ketertarikan untuk membangun fasilitas pendukung ekosistem mobil listrik di Indonesia.",E:"Saat ini, penggunaan mobil listrik memang tengah digandrungi di beberapa negara di dunia, seperti China, Inggris dan Amerika Serikat."},a:"D"},
+{q:"Kalimat yang tidak termasuk fakta adalah ....",o:{A:"Tingkat Pengangguran Terbuka (TPT) didominasi penduduk berpendidikan Sekolah Menengah Atas (SMK) sebesar 9,05 persen.",B:"Peningkatan pengangguran tersebut disebabkan karena sedikitnya lapangan pekerjaan pada rentang tahun 2015-2024.",C:"Pada tahun 2024 ini, penduduk yang bekerja pada Februari 2024 sebanyak 142,18 juta orang, naik sebanyak 3,55 juta orang dari Februari 2023.",D:"Lapangan usaha yang mengalami peningkatan terbesar berdasarkan data BPS adalah penyediaan akomodasi dan penyediaan makan minum sebesar 0,96 juta orang.",E:"Dalam catatan Badan Pusat Statistik (BPS), angka pengangguran di Indonesia meningkat 300 ribu orang selama setahun dari Februari 2014 sampai Februari 2015."},a:"B"},
+{passage:"Bacalah penggalan teks di bawah ini!\n\n(1) Udara di Hutan Pinus Imogiri terasa sangat dingin. (2) Berdasarkan informasi dari internet suhu udaranya mencapai 18°C. (3) Penyebab suhu dingin tersebut dikarenakan terletak di dataran tinggi. (4) Suhu dingin dengan angka tersebut membuat tubuh menjadi menggigil dan dapat meriang.",q:"Kalimat pendapat pada teks tersebut terletak pada nomor ....",o:{A:"(1) dan (4)",B:"(2) dan (4)",C:"(1) dan (2)",D:"(2) dan (3)",E:"(1) dan (3)"},a:"E"},
+{passage:"Bacalah penggalan paragraf di bawah ini!\n\n(1) Pemerintah Indonesia seharusnya tidak berpuas diri dengan sekadar memoles citra di depan komunitas internasional. (2) Indonesia memang telah mengusulkan penetapan Hari Danau Dunia dan pendirian Center of Excellence untuk memperingati ketahanan air dan iklim di Asia-Pasifik. (3) Akan tetapi, inisiatif tersebut harus sejalan dengan kebijakan domestik yang pro keberlanjutan lingkungan dan kesejahteraan masyarakat. (4) Bila tidak, inisiatif pun akan terasa hampa. (5) Terlebih lagi, proyek ini mudah dibelokkan untuk menguntungkan pejabat dan kroni bisnisnya.",q:"Informasi yang berupa fakta pada penggalan teks editorial di atas adalah ....",o:{A:"(4) Bila tidak, inisiatif pun akan terasa hampa.",B:"(2) Indonesia memang telah mengusulkan penetapan Hari Danau Dunia dan pendirian Center of Excellence untuk memperingati ketahanan air dan iklim di Asia-Pasifik.",C:"(3) Akan tetapi, inisiatif tersebut harus sejalan dengan kebijakan domestik yang pro keberlanjutan lingkungan dan kesejahteraan masyarakat.",D:"(1) Pemerintah Indonesia seharusnya tidak berpuas diri dengan sekadar memoles citra di depan komunitas internasional.",E:"(5) Terlebih lagi, proyek ini mudah dibelokkan untuk menguntungkan pejabat dan kroni bisnisnya."},a:"B"},
+{passage:"Bacalah penggalan paragraf di bawah ini!\n\n"+P_SINGKONG,q:"Pangan lokal yang dibahas dalam teks tersebut adalah ....",o:{A:"sagu",B:"talas",C:"sorgum",D:"jagung",E:"singkong"},a:"E"},
+{passage:"Bacalah penggalan paragraf di bawah ini!\n\n"+P_SINGKONG,q:"Permasalahan utama yang dibahas dalam teks tersebut adalah ....",o:{A:"pengembangan pangan dari singkong",B:"aneka olahan singkong",C:"manfaat kandungan singkong",D:"diversifikasi pangan dari singkong",E:"data potensi singkong di Indonesia"},a:"A"},
+{passage:"Bacalah penggalan paragraf di bawah ini!\n\n"+P_SINGKONG,q:"Pernyataan berikut yang tidak sesuai dengan teks di atas adalah ....",o:{A:"singkong mempunyai kandungan karbohidrat rendah, sehingga tidak cocok digunakan sebagai pengganti nasi.",B:"pada tahun 2020 produksi singkong meningkat menjadi 18,73 juta ton.",C:"sentra singkong atau ubi kayu ini berada di Sumatra Utara, Lampung, Jawa Barat, Jawa Tengah, DIY, Jawa Timur, Sulawesi Selatan, dan Nusa Tenggara Timur.",D:"singkong mempunyai banyak manfaat karena kandungan vitamin dan mineralnya, seperti karbohidrat, kalsium, protein, dan sebagainya.",E:"singkong bermanfaat bagi kesehatan untuk menurunkan hormon tiroid."},a:"A"},
+{passage:"Bacalah teks argumentasi di bawah ini!\n\n"+P_MEGATHRUST,q:"Informasi yang bukan fakta pada teks di atas adalah ....",o:{A:"Seismic gap megathrust Selat Sunda potensinya mencapai 8,7 magnitudo dan megathrust Mentawai-Siberut potensi 8,9 magnitudo.",B:"Zona megathrust sudah ada sejak jutaan tahun lalu saat terbentuknya rangkaian busur kepulauan Indonesia.",C:"Gempa megathrust yang disebut bisa melanda Indonesia sedang menjadi perhatian masyarakat.",D:"Melansir Peta Sumber dan Bahaya Gempa dari Pusat Studi Gempa Nasional 2017, zona megathrust di Indonesia berada di zona subduksi aktif mencakup Sumatra, Jawa, Bali, Lombok, dan Sumba.",E:"Keberadaan zona megathrust Selat Sunda dan Mentawai-Siberut diperkirakan sebagai area kekosongan gempa besar (seismic gap) yang sudah berlangsung selama ratusan tahun."},a:"C"},
+{passage:"Bacalah penggalan paragraf di bawah ini!\n\n(1) Pembangunan IKN telah dan akan menyedot anggaran negara. (2) Pembangunan ini menjadi sangat mahal karena harus mendatangkan material dari pulau lain, seperti pasir dan batu yang didatangkan dari Sulawesi Tengah. (3) Sementara itu, janji pemerintah mendatangkan investor tidak pernah dipenuhi. (4) Mana ada investor yang berkenan menanamkan modal di lahan yang bahkan tidak punya cukup batu dan kerikil untuk membangun sebuah rumah. (5) Oleh karena itu, proyek IKN harus dihentikan sebelum kerusakan lingkungan di daerah menjadi-jadi.",q:"Kalimat utama pada teks terdapat pada kalimat ke-....",o:{A:"(4)",B:"(3)",C:"(2)",D:"(1)",E:"(5)"},a:"D"},
+{passage:"Bacalah penggalan paragraf di bawah ini!\n\nLedakan warung es teh sebenarnya refleksi dari ancaman nyata perubahan iklim. Indonesia mencatat suhu tertinggi 37 derajat celsius lebih terjadi di Tangerang pada bulan April. Meski tidak mematikan untuk sebagian besar populasi, suhu ini sudah 10 derajat lebih tinggi dari suhu 'standar' yang dikenalkan pada anak saat mempelajari ilmu pengetahuan alam di sekolah antara 27-28 derajat celsius.",q:"Berdasarkan letak kalimat utamanya, paragraf di atas dikategorikan sebagai jenis paragraf ....",o:{A:"subjektif",B:"deduktif",C:"tengah",D:"induktif",E:"campuran"},a:"B"},
+{passage:"Bacalah penggalan paragraf di bawah ini!\n\nMinuman beralkohol dapat meningkatkan risiko terserangnya penyakit kanker dan stroke. Minuman beralkohol juga menyebabkan kerusakan pada jantung dan sel-sel otak. Lebih dari itu, zat-zat yang terkandung dalam minuman itu menyebabkan toksik bagi tubuh. Dengan demikian, minuman beralkohol tidak baik bagi kesehatan tubuh.",q:"Berdasarkan letak kalimat utamanya, paragraf di atas dikategorikan sebagai jenis paragraf ....",o:{A:"campuran",B:"deduktif",C:"induktif",D:"tengah",E:"subjektif"},a:"C"},
+{passage:"Bacalah penggalan paragraf di bawah ini!\n\nBeberapa hari lalu, ada berita baru lagi bahwa perundungan juga telah terjadi di PPDS bedah saraf di Fakultas Kesehatan, Universitas Padjadjaran/RS Hasan Sadikin, Bandung, Jawa Barat. Beberapa pelaku, satu di antaranya pengajar, telah diberikan sanksi yang berat, bahkan sampai diberhentikan. Tidak jelas benar kapan dimulainya budaya perundungan dalam proses pendidikan dokter dan dokter spesialis. Namun, beberapa cerita dan pengalaman menunjukkan perundungan sebenarnya sudah terjadi sejak lama, bahkan telah berlangsung selama bertahun-tahun dengan cara dan kualitas yang berbeda-beda sesuai zamannya. Dengan segala polemik yang terjadi, sudah sepantasnya sivitas kedokteran memutus rantai perundungan di ranah akademik.",q:"Berdasarkan letak kalimat utamanya, paragraf di atas dikategorikan sebagai jenis paragraf ....",o:{A:"subjektif",B:"deduktif",C:"tengah",D:"induktif",E:"campuran"},a:"D"},
+{passage:"Bacalah penggalan paragraf di bawah ini!\n\n"+P_BANJIR,q:"Gagasan utama paragraf tersebut adalah ....",o:{A:"antisipasi Pemprov DKI terhadap musibah banjir.",B:"persiapan Pemerintah Provinsi DKI Jakarta menghadapi banjir.",C:"Pemprov DKI siap menghadapi masalah banjir.",D:"Pemprov DKI langganan banjir setiap tahun.",E:"Pemprov DKI mempelajari hasil evaluasi banjir."},a:"B"},
+{passage:"Bacalah penggalan paragraf di bawah ini!\n\nDalam catatan Badan Pusat Statistik (BPS), angka pengangguran di Indonesia meningkat 300 ribu orang selama setahun dari Februari 2014 sampai Februari 2015. Tingkat Pengangguran Terbuka (TPT) didominasi penduduk berpendidikan Sekolah Menengah Kejuruan (SMK) sebesar 9,05 persen, lalu disusul jenjang Sekolah Menengah Atas 8,17 persen, dan Diploma I/II/III sebesar 7,49 persen. Peningkatan pengangguran tersebut disebabkan karena sedikitnya lapangan pekerjaan pada rentang tahun 2015-2024. Selain itu, pada tahun 2024 ini, penduduk yang bekerja pada Februari 2024 sebanyak 142,18 juta orang, naik sebanyak 3,55 juta orang dari Februari 2023.",q:"Gagasan utama paragraf tersebut adalah ....",o:{A:"angka pengangguran Indonesia berkurang secara drastis.",B:"angka pengangguran Indonesia pada tahun 2014 sampai 2024.",C:"angka pengangguran tidak bertambah ataupun berkurang.",D:"angka pengangguran Indonesia mengalami peningkatan.",E:"angka pengangguran di Indonesia mengalami penurunan dan peningkatan."},a:"D"},
+{passage:"Bacalah penggalan paragraf di bawah ini!\n\nPerkebunan teh Malabar dibangun pada tahun 1890. Perkebunan tersebut dibangun dengan ketinggian 1550 meter di atas permukaan laut. Lokasinya berada 45 km di selatan Kota Bandung dengan udara sedang 16°C sampai 26°C. Perkebunan ini dibenahi hingga pemandangannya sangat indah. Hamparan pegunungan diliputi oleh tanaman teh yang menghijau. Teh dari perkebunan ini sudah dikenal orang di dunia.",q:"Gagasan utama paragraf di atas adalah ....",o:{A:"teh Malabar terkenal di dunia.",B:"lokasi perkebunan teh Malabar.",C:"pegunungan Malabar di Bandung.",D:"hamparan pegunungan Malabar.",E:"perkebunan teh Malabar."},a:"E"},
+{passage:"Bacalah penggalan teks argumentasi di bawah ini!\n\nIndustri otomotif di tanah air akan menjadi pemain penting dalam rantai pasok dunia (global supply chain), termasuk upaya memproduksi mobil listrik. Apalagi, Indonesia memiliki sumber daya mineral yang sangat besar untuk mendukung pengembangan ekosistem kendaraan listrik.",q:"Struktur teks argumentasi pada penggalan di atas termasuk ke dalam struktur teks argumentasi bagian ....",o:{A:"pernyataan tesis",B:"tubuh karangan/argumentasi",C:"penutup/kesimpulan",D:"kalimat ajakan",E:"pendahuluan"},a:"A"},
+{passage:"Bacalah penggalan teks argumentasi di bawah ini!\n\nDosen Departemen Gizi Kesehatan, Fakultas Kedokteran, Kesehatan Masyarakat, dan Keperawatan (FKKMK) UGM, Mirza, kembali mengimbau masyarakat untuk tidak melewatkan sarapan pagi. Hal itu tidak hanya berpengaruh pada tubuh dan otak dalam jangka pendek, tetapi terdapat ancaman jangka panjang yang mengintai jika terlalu sering mengabaikan sarapan. Mirza mengatakan orang yang sering melewatkan sarapan lebih berisiko terkena penyakit jantung koroner. Riset terdahulu menyebutkan bahwa orang dalam rentang usia 45-82 tahun yang melewatkan sarapan, berisiko lebih tinggi terkena jantung koroner.",q:"Penggalan paragraf tersebut termasuk ke dalam struktur teks argumentasi bagian ....",o:{A:"tubuh karangan/argumentasi",B:"pendahuluan",C:"kalimat ajakan",D:"penutup/kesimpulan",E:"pernyataan tesis"},a:"A"},
+{passage:"Bacalah penggalan teks argumentasi di bawah ini!\n\nDari perspektif historis yang telah diulas di awal tulisan ini, keragaman pangan sejatinya bukan semata opsi dan substitusi bahan makanan yang dikonsumsi. Hal ini justru menjadi solusi untuk menjaga biodiversitas pangan dan kuliner lokal yang merepresentasikan kebhinekaan Indonesia.",q:"Penggalan paragraf tersebut termasuk ke dalam struktur teks argumentasi bagian ....",o:{A:"pendahuluan",B:"tubuh karangan/argumentasi",C:"penegasan ulang",D:"penutup/kesimpulan",E:"pernyataan tesis"},a:"C"},
+{passage:"Bacalah penggalan teks argumentasi di bawah ini!\n\nUpaya diversifikasi pangan lokal ini ditargetkan menurunkan konsumsi beras dari 94,9 kg per kapita per tahun menjadi 85 kg per kapita per tahun pada 2024. Selain itu, upaya ini diharapkan dapat menumbuhkan UMKM pangan sebagai penyedia pangan lokal. Namun, upaya ini tentu tidak mudah. Membalikkan persepsi masyarakat untuk mengganti beras dengan komoditas lain harus diikuti dengan kebijakan dan aksi kampanye yang masif.",q:"Penggalan paragraf tersebut termasuk ke dalam struktur teks argumentasi bagian ....",o:{A:"pernyataan tesis",B:"kalimat ajakan",C:"penutup/kesimpulan",D:"pendahuluan",E:"tubuh karangan/argumentasi"},a:"E"},
+{passage:"Bacalah penggalan teks argumentasi di bawah ini!\n\nGenerasi Z adalah mereka yang lahir di antara tahun 1996–2012. Mereka yang lahir pada tahun tersebut, rata-rata saat ini sudah menginjak remaja atau sedang duduk di bangku kuliah. Kondisi demografi Indonesia pada usia satu abad itu diprediksi akan didominasi hingga 70% usia produktif (15-64 tahun). Bila kondisi potensi tersebut tidak dimanfaatkan dan dipersiapkan dengan baik, angan-angan mencapai generasi emas bisa kandas.",q:"Penggalan paragraf tersebut termasuk ke dalam struktur teks argumentasi bagian ....",o:{A:"kalimat ajakan",B:"pendahuluan",C:"penutup/kesimpulan",D:"pernyataan tesis",E:"tubuh karangan/argumentasi"},a:"B"},
+{passage:"Bacalah penggalan teks argumentasi di bawah ini!\n\nVonis ringan untuk kasus korupsi masih terus terjadi. Vonis ringan diartikan sebagai vonis 0-4 tahun penjara. Putusan Pengadilan Tindak Pidana Korupsi (Tipikor) pada Pengadilan Negeri Jakarta Pusat untuk Sekretaris nonaktif Mahkamah Agung (MA) Hasbi Hasan yang jauh lebih rendah dari tuntutan jaksa, menambah daftar itu. Dari tuntutan jaksa 13 tahun 8 bulan, Ketua Majelis Hakim Toni Irfan hanya menjatuhkan vonis 6 tahun penjara dan denda Rp1 miliar subsider 6 bulan kurungan.",q:"Pernyataan tesis pada paragraf tersebut ditunjukkan oleh kalimat ....",o:{A:"Meskipun di pengadilan tingkat berikutnya vonis yang dijatuhkan tetap dengan berbagai remisi dan fasilitas pembebasan bersyarat, Hasbi bisa saja hanya menjalani penjara kurang dari 4 tahun.",B:"Vonis ringan untuk kasus korupsi masih terus terjadi.",C:"Selain itu, tuntutan ditambah dengan membayar uang pengganti Rp3,8 miliar subsider 1 tahun penjara.",D:"Vonis ringan diartikan sebagai vonis 0-4 tahun penjara.",E:"Dari tuntutan jaksa 13 tahun 8 bulan, Ketua Majelis Hakim Toni Irfan hanya menjatuhkan vonis 6 tahun penjara dan denda Rp1 miliar subsider 6 bulan kurungan."},a:"B"},
+{passage:"Bacalah penggalan pidato di bawah ini!\n\n"+P_PIDATO,q:"Paragraf tersebut termasuk jenis informasi ....",o:{A:"menyangkut keselamatan pembaca",B:"menyangkut pengaruh terhadap pembaca",C:"menambah pengetahuan pembaca",D:"menyenangkan pembaca",E:"mengajari pembaca"},a:"B"},
+{passage:"Bacalah penggalan pidato di bawah ini!\n\n"+P_PIDATO,q:"Paragraf tersebut bertujuan sebagai ....",o:{A:"informatif",B:"rekreatif",C:"komunikatif",D:"persuasif",E:"edukatif"},a:"D"},
+{passage:"Bacalah penggalan teks argumentasi di bawah ini!\n\n"+P_KPPS,q:"Solusi yang ditawarkan penulis dari teks tersebut ditunjukkan oleh kalimat ke-....",o:{A:"(1) dan (5)",B:"(3) dan (4)",C:"(1) dan (2)",D:"(4) dan (5)",E:"(2) dan (3)"},a:"E"},
+{passage:"Bacalah penggalan paragraf di bawah ini!\n\nCatatan Kementerian Pemberdayaan Perempuan dan Perlindungan Anak (KPPPA) menunjukkan, pengaduan kasus kekerasan terhadap anak selama tahun 2023 meningkat tiga kali lipat dibandingkan pada 2022. Pada 2023 terdapat 1.044 kasus dengan 2.797 anak menjadi korban. Padahal, tahun 2022 sebanyak 957 anak menjadi korban. Kasus yang terjadi sebenarnya bisa lebih banyak lagi, catatan Komisi Perlindungan Anak Indonesia menunjukkan, pada 2023 terdapat 1.478 kasus kekerasan terhadap anak.",q:"Kata lebih pada teks tersebut menduduki kelas kata ....",o:{A:"kata benda",B:"kata hubung/konjungsi",C:"kata kerja",D:"kata keterangan",E:"kata sifat"},a:"D"},
+{passage:"Bacalah penggalan teks argumentasi di bawah ini!\n\nGaya hidup bersepeda di Inggris ternyata mampu memberikan keuntungan perekonomian di sana bernilai 3 miliar poundsterling dalam hal pariwisata. Dalam hal dana pengeluaran kesehatan masyarakat, negara itu mampu menghemat sekitar 52 juta poundsterling. Dalam hal pengeluaran yang lain seperti transportasi, negara dapat menghemat 200 juta poundsterling. Hal tersebut dapat berjasa bagi perekonomian dan kesehatan warga negara. Dengan keuntungan yang banyak semacam itu, pemerintah Indonesia seharusnya mengeluarkan kebijakan yang dapat bermanfaat dalam meningkatkan pengguna gaya hidup ini. Sebagai contoh, pemerintah bisa memperbanyak fasilitas jalan berjalur khusus untuk sepeda.",q:"Berdasarkan teks argumentasi di atas, yang termasuk kata kerja material, yaitu ....",o:{A:"berjasa",B:"berjalur",C:"bernilai",D:"bersepeda",E:"bermanfaat"},a:"D"},
+{passage:"Bacalah penggalan teks argumentasi di bawah ini!\n\n(1) Berbahasa santun seharusnya sudah menjadi suatu tradisi yang dimiliki oleh setiap orang sejak kecil. (2) Anak perlu dibina dan dididik berbahasa santun. (3) Apabila dibiarkan, tidak mustahil rasa kesantunan itu akan hilang. (4) Jika rasa kesantunan tersebut hilang, anak-anak akan menjadi orang yang arogan, kasar, dan jauh dari nilai-nilai etika dan agama. (5) Tentu saja, kondisi itu tidak diharapkan oleh orang tua dan masyarakat manapun.",q:"Berdasarkan teks argumentasi di atas, yang termasuk kata kerja mental, yaitu ....",o:{A:"bahasa",B:"apabila",C:"diharapkan",D:"santun",E:"kesantunan"},a:"C"},
+{passage:"Bacalah penggalan teks argumentasi di bawah ini!\n\nIndonesia tengah memasuki fase paceklik produksi beras dan gula. Fase itu dibayangi anomali beras dan gula dunia yang mencerminkan produksi berlimpah, tetapi harga justru naik. Di sisi lain, Pemerintah Indonesia tengah membutuhkan kedua komoditas itu sebagai cadangan pangan di tengah penurunan produksi pada tahun 2023.",q:"Berdasarkan teks argumentasi di atas, yang termasuk kata kerja mental, yaitu ....",o:{A:"dibayangi",B:"anomali",C:"komoditas",D:"penurunan",E:"produksi"},a:"A"},
+{passage:"Bacalah kutipan kalimat di bawah ini!\n\nPerlindungan anak sejatinya tidak .... menjadi tanggung jawab keluarga, tempat anak itu hidup bersama, melainkan juga tanggung jawab seluruh pihak.",q:"Adverbia yang tepat untuk melengkapi kalimat rumpang tersebut adalah ....",o:{A:"lekas",B:"paling",C:"selalu",D:"mungkin",E:"hanya"},a:"E"},
+{passage:"Bacalah penggalan teks argumentasi di bawah ini!\n\nPertanian merupakan salah satu faktor pendorong ekonomi yang besar di daerah pedesaan. Pada pengembangan kegiatan ekonomi pertanian, perlu didukung oleh kebijakan di luar sektor pertanian, seperti kebijakan pembangunan irigasi. Irigasi merupakan salah satu komponen yang sangat signifikan bagi petani untuk meningkatkan produktivitas .... kualitas produknya.",q:"Berdasarkan teks argumentasi di atas, konjungsi yang tepat untuk mengisi teks rumpang adalah ....",o:{A:"padahal",B:"jadi",C:"dan",D:"tetapi",E:"dengan"},a:"C"},
+{passage:"Bacalah kalimat rumpang di bawah ini!\n\nDi Jakarta, Surabaya, Makassar ... kota-kota besar lain ada orang-orang ... penuh semangat menyampaikan pentingnya kemandirian pangan dengan menanam di kebun sendiri.",q:"Konjungsi yang tepat untuk melengkapi kalimat rumpang tersebut adalah ....",o:{A:"dengan, dan",B:"dan, padahal",C:"jadi, dan",D:"serta, tetapi",E:"dan, dengan"},a:"E"},
+{q:"Konjungsi kausalitas terdapat pada kalimat ....",o:{A:"Usia dengan angka tersebut tidak mungkin lagi bergantung pada orang tua.",B:"Oleh karena itu, perlunya belajar untuk tidak selalu bergantung pada orang tua, teman, dan orang-orang di sekitar.",C:"Mereka mengatakan usia 20 adalah usia dewasa.",D:"Pada dasarnya setiap manusia adalah makhluk sosial yang membutuhkan manusia lain, tetapi individu yang membangun dirinya juga bukan manusia lain.",E:"Beberapa dari mereka harus memihak keluarga pada usia yang lebih matang."},a:"B"},
+{passage:"Bacalah penggalan paragraf di bawah ini!\n\n"+P_BANJIR,q:"Konjungsi kausalitas yang terdapat dalam kalimat di atas adalah ....",o:{A:"Sejumlah persiapan dilakukan Pemerintah Provinsi DKI Jakarta untuk menghadapi masalah banjir.",B:"Pemprov DKI mempelajari berdasarkan evaluasi dari musibah banjir yang terjadi pada awal tahun sebelumnya.",C:"Oleh karena itu, tahun ini dapat lebih siap dalam menghadapi masalah banjir di Ibu Kota.",D:"Selain melakukan normalisasi waduk, Pemprov DKI pun mulai melakukan simulasi terkait penyaluran logistik kepada warga saat banjir.",E:"Permasalahan banjir kerap menjadi langganan kala musim penghujan datang."},a:"C"},
+{passage:"Bacalah penggalan pidato di bawah ini dengan saksama!\n\n"+P_PIDATO2,q:"Konjungsi kausalitas pada paragraf tersebut ditunjukkan kalimat ke-....",o:{A:"(5)",B:"(2)",C:"(3)",D:"(4)",E:"(1)"},a:"C"},
+{passage:"Bacalah penggalan teks argumentasi di bawah ini!\n\nNah, untungnya, menurut Sushant, ketersediaan listrik di Indonesia sudah cukup untuk mendukung penggunaan kendaraan listrik. .... bila ada banyak mobil listrik yang melakukan pengisian baterai yang bersamaan akan menimbulkan beban puncak (peak load) pada arus listrik. Memang saat ini sudah ada beberapa investor yang sudah menyatakan ketertarikan untuk membangun fasilitas pendukung ekosistem mobil listrik, seperti Hyundai. Namun, tidak cukup hanya menunggu, pemerintah perlu membuat investasi di industri kendaraan listrik ini lebih menarik agar benar-benar terealisasi.",q:"Konjungsi yang tepat untuk melengkapi kalimat rumpang tersebut adalah ....",o:{A:"akan tetapi,",B:"bahkan,",C:"selanjutnya,",D:"oleh sebab itu,",E:"oleh karena itu,"},a:"A"},
+{passage:"Bacalah penggalan teks di bawah ini!\n\n"+P_KPPS,q:"Kesalahan penulisan kata teknis ditunjukkan oleh kalimat ke-....",o:{A:"kalimat ke-2, kesalahan penggunaan konjungsi",B:"kalimat ke-3, kesalahan kata yang dicetak miring",C:"kalimat ke-1, terdapat kata tidak baku",D:"kalimat ke-4, terdapat kata tidak baku",E:"kalimat ke-5, kesalahan penulisan kata serapan"},a:"B"},
+{passage:"Bacalah penggalan teks argumentasi di bawah ini!\n\n(1) Mereka mengatakan usia 20 adalah usia dewasa. (2) Usia dengan angka tersebut tidak mungkin lagi bergantung pada orang tua. (3) Beberapa dari mereka harus memihak keluarga pada usia yang lebih matang. (4) Pada dasarnya setiap manusia adalah makhluk sosial yang membutuhkan manusia lain, tetapi individu yang membangun dirinya juga bukan manusia lain. (5) Oleh karena itu, perlunya belajar untuk tidak selalu bergantung pada orang tua, teman, dan orang-orang di sekitar.",q:"Kalimat yang menyatakan makna persuasif atau memengaruhi ditunjukkan oleh kalimat ke-....",o:{A:"(5)",B:"(1)",C:"(2)",D:"(3)",E:"(4)"},a:"A"},
+{passage:"Bacalah penggalan pidato di bawah ini dengan saksama!\n\n"+P_PIDATO2,q:"Kalimat persuasif pada teks tersebut ditunjukkan oleh kalimat ke-....",o:{A:"(2) dan (5)",B:"(2) dan (3)",C:"(1) dan (2)",D:"(1) dan (5)",E:"(3) dan (4)"},a:"E"},
+{passage:"Bacalah paragraf di bawah ini!\n\nMari membangun pola pikir bahwa ada berbagai jenis bahan pangan lain yang bisa membuat kenyang selain beras. Sumber karbohidrat dari beberapa komoditas pangan lokal memiliki nilai gizi setara nasi yang menjadi fokus pemerintah, yaitu jagung, kentang, pisang, talas, singkong, dan sagu.",q:"Anda diminta untuk membuat sebuah poster persuasif. Kalimat persuasif yang tepat sebagai judul utama poster berdasarkan paragraf tersebut adalah ....",o:{A:"Ayo, cintai produk-produk dalam negeri!",B:"Kenyang tidak harus nasi!",C:"Sehat dan bahagia dengan program Isi Piringku!",D:"Ayo, konsumsi pangan sehat, segar, dan alami!",E:"Bangga konsumsi kuliner Nusantara!"},a:"B"},
+{passage:"Bacalah deskripsi poster berikut!\n\nPoster \"Beras Analog sebagai Alternatif Pengganti Beras Biasa\" — Kementerian Pertanian Republik Indonesia, menampilkan gambar semangkuk beras analog berwarna kuning/oranye.",q:"Poster tersebut bertujuan untuk ....",o:{A:"mengajak masyarakat untuk menanamkan nilai bahwa kuliner Indonesia paling lezat.",B:"mengajak masyarakat untuk melakukan diversifikasi pangan.",C:"menginformasikan kepada masyarakat bahwa kuliner Nusantara sangat beragam.",D:"mengajak masyarakat untuk meningkatkan rasa cinta terhadap kuliner Indonesia.",E:"mengajak masyarakat untuk tidak mengonsumsi kuliner Indonesia."},a:"B"},
+{passage:"Perhatikan deskripsi lima poster berikut ini!",q:"Berikut adalah jenis poster niaga, kecuali ....",o:{A:"Poster \"Pukis Legit\" — poster promosi produk makanan pukis, harga Rp10.000, dengan label \"Telah Hadir\"",B:"Poster \"Jambore Pramuka\" — poster pengumuman/undangan kegiatan Jambore Pramuka Sekolah Cahaya Dewi, tanggal 14-15 Agustus 2026, wajib diikuti seluruh anggota Pramuka",C:"Poster \"Ridwan Yamaha\" — poster kampanye bergaya poster caleg/surat suara, bertuliskan \"Bukan Caleg Hanya Sales Andalan\", promosi sepeda motor Yamaha",D:"Poster \"Bakso Boedjangan\" — poster promosi produk makanan Baso Aci Boedjangan, tersedia lewat GoFood dan GrabFood, mulai dari Rp14.999",E:"Poster \"Teh Pucuk Harum\" — poster iklan minuman teh kemasan jasmine, dengan tagline \"Rasa Teh Terbaik ada di Pucuknya!\""},a:"B"}
+];
+
+/* ---------- state ---------- */
+let state = {
+  user: null,
+  view: "login",
+  quizzes: {}, // id -> {id,title,source,createdBy,createdAt,questions:[...]}
+  currentQuizId: null,
+  answers: {},
+  qIndex: 0,
+  reviewMode: false,
+  lastResult: null,
+  visitors: [],
+  leaderboardQuizId: null,
+  leaderboardRows: [],
+  uploadStep: "drop", // drop | extracting | configure | generating | preview | saving
+  uploadFileName: "",
+  uploadText: "",
+  uploadCount: 15,
+  uploadTitle: "",
+  uploadQuestions: null,
+  uploadError: "",
+  loading: false,
+  errorMsg: ""
+};
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function nl2br(s){ return escapeHtml(s).replace(/\n/g,"<br>"); }
+function fmtTime(ts){
+  const d = new Date(ts);
+  return d.toLocaleString('id-ID', {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+}
+function timeAgo(ts){
+  const s = Math.floor((Date.now()-ts)/1000);
+  if(s<60) return "baru saja";
+  if(s<3600) return Math.floor(s/60)+" menit lalu";
+  if(s<86400) return Math.floor(s/3600)+" jam lalu";
+  return Math.floor(s/86400)+" hari lalu";
+}
+
+async function sGet(key, shared){
+  try{ const r = await window.storage.get(key, !!shared); return r ? r.value : null; }
+  catch(e){ return null; }
+}
+async function sSet(key, value, shared){
+  try{ await window.storage.set(key, value, !!shared); return true; }
+  catch(e){ return false; }
+}
+async function sDelete(key, shared){
+  try{ await window.storage.delete(key, !!shared); return true; }
+  catch(e){ return false; }
+}
+async function sList(prefix, shared){
+  try{ const r = await window.storage.list(prefix, !!shared); return r ? r.keys : []; }
+  catch(e){ return []; }
+}
+
+/* ---------- render root ---------- */
+function render(){
+  const app = document.getElementById("app");
+  if(state.view === "login"){ app.innerHTML = renderLogin(); bindLogin(); return; }
+  app.innerHTML = renderTopbar() + renderView();
+  bindTopbar();
+  bindView();
+  window.scrollTo({top:0, behavior:"instant"});
+}
+
+/* ---------- LOGIN ---------- */
+function renderLogin(){
+  return `
+  <div class="login-wrap">
+    <div class="card login-card">
+      <div class="brand-mark">A</div>
+      <h1 style="font-size:24px;">Ruang Latihan</h1>
+      <p>Bank soal &amp; simulasi ujian Bahasa Indonesia. Masukkan nama untuk mulai berlatih — skor dan progresmu akan tercatat di papan nilai bersama.</p>
+      <input type="text" id="nameInput" placeholder="Nama lengkap kamu" maxlength="40" autocomplete="off">
+      <button class="btn-primary" style="width:100%;" id="loginBtn">Masuk &amp; Mulai Belajar</button>
+      ${state.errorMsg ? `<div class="err-box" style="margin-top:14px;">${escapeHtml(state.errorMsg)}</div>` : ""}
+      <div class="privacy-note">Nama yang kamu masukkan, skor, dan status aktif akan terlihat oleh pengguna lain di halaman "Pengunjung" &amp; papan nilai. Jangan gunakan data pribadi selain nama panggilan.</div>
+    </div>
+  </div>`;
+}
+function bindLogin(){
+  const btn = document.getElementById("loginBtn");
+  const input = document.getElementById("nameInput");
+  const submit = async () => {
+    const name = input.value.trim();
+    if(name.length < 2){ state.errorMsg = "Nama minimal 2 karakter."; render(); return; }
+    state.errorMsg = "";
+    state.user = name;
+    await touchPresence(true);
+    state.view = "home";
+    startHeartbeat();
+    await loadQuizzesFromStorage();
+    render();
+  };
+  btn.addEventListener("click", submit);
+  input.addEventListener("keydown", e => { if(e.key==="Enter") submit(); });
+  input.focus();
+}
+
+/* ---------- presence / heartbeat ---------- */
+let heartbeatTimer = null;
+function userKey(name){
+  return "roster:" + name.trim().toLowerCase().replace(/\s+/g,'_').slice(0,60);
+}
+async function touchPresence(isFirst){
+  if(!state.user) return;
+  const key = userKey(state.user);
+  const now = Date.now();
+  let existing = await sGet(key, true);
+  let data;
+  try{ data = existing ? JSON.parse(existing) : null; }catch(e){ data = null; }
+  if(!data){
+    data = { name: state.user, firstSeen: now, lastSeen: now };
+  } else {
+    data.name = state.user;
+    data.lastSeen = now;
+    if(!data.firstSeen) data.firstSeen = now;
+  }
+  await sSet(key, JSON.stringify(data), true);
+}
+function startHeartbeat(){
+  if(heartbeatTimer) clearInterval(heartbeatTimer);
+  heartbeatTimer = setInterval(()=>{ touchPresence(false); }, HEARTBEAT_MS);
+  document.addEventListener("visibilitychange", ()=>{
+    if(document.visibilityState === "visible") touchPresence(false);
+  });
+}
+
+async function loadVisitors(){
+  const keys = await sList("roster:", true);
+  const rows = [];
+  for(const k of keys){
+    const v = await sGet(k, true);
+    if(!v) continue;
+    try{ rows.push(JSON.parse(v)); }catch(e){}
+  }
+  rows.sort((a,b)=> b.lastSeen - a.lastSeen);
+  state.visitors = rows;
+}
+
+/* ---------- topbar ---------- */
+function renderTopbar(){
+  const now = Date.now();
+  const onlineCount = state.visitors.filter(v => now - v.lastSeen < ONLINE_WINDOW_MS).length;
+  const views = [
+    ["home","Beranda"],
+    ["visitors","Pengunjung"],
+    ["upload","Buat Latihan"]
+  ];
+  return `
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-name">Ruang Latihan</div>
+        <div class="brand-sub">BANK SOAL &amp; SIMULASI UJIAN</div>
+      </div>
+    </div>
+    <div class="nav">
+      ${views.map(([id,label]) => `<button data-nav="${id}" class="${state.view===id?'active':''}">${label}</button>`).join("")}
+      <div class="who"><span class="dot"></span>${escapeHtml(state.user)}${onlineCount?` <span style="opacity:.6">· ${onlineCount} online</span>`:""}</div>
+      <button class="btn-ghost" id="logoutBtn" style="padding:7px 14px;">Keluar</button>
+    </div>
+  </div>`;
+}
+function bindTopbar(){
+  document.querySelectorAll("[data-nav]").forEach(b=>{
+    b.addEventListener("click", async ()=>{
+      const v = b.dataset.nav;
+      if(v === "visitors") await loadVisitors();
+      if(v === "upload"){ state.uploadStep="drop"; state.uploadFileName=""; state.uploadText=""; state.uploadQuestions=null; state.uploadError=""; }
+      state.view = v;
+      render();
+    });
+  });
+  const logoutBtn = document.getElementById("logoutBtn");
+  if(logoutBtn) logoutBtn.addEventListener("click", ()=>{
+    if(heartbeatTimer) clearInterval(heartbeatTimer);
+    state.user = null;
+    state.view = "login";
+    render();
+  });
+}
+
+function renderView(){
+  switch(state.view){
+    case "home": return renderHome();
+    case "quiz": return renderQuiz();
+    case "result": return renderResult();
+    case "leaderboard": return renderLeaderboard();
+    case "visitors": return renderVisitors();
+    case "upload": return renderUpload();
+    default: return renderHome();
+  }
+}
+function bindView(){
+  switch(state.view){
+    case "home": return bindHome();
+    case "quiz": return bindQuiz();
+    case "result": return bindResult();
+    case "leaderboard": return bindLeaderboard();
+    case "visitors": return bindVisitors();
+    case "upload": return bindUpload();
+  }
+}
+
+/* ---------- HOME ---------- */
+function allQuizList(){
+  const list = [{
+    id: ADMIN_QUIZ_ID,
+    title: "Bahasa Indonesia — Bab 1: Teks Argumentasi",
+    source: "Bawaan",
+    createdBy: "Ruang Latihan",
+    count: BAB1_QUESTIONS.length
+  }];
+  Object.values(state.quizzes).forEach(q=>{
+    list.push({ id:q.id, title:q.title, source:"Unggahan PDF", createdBy:q.createdBy, count:q.questions.length });
+  });
+  return list;
+}
+async function loadQuizzesFromStorage(){
+  const keys = await sList("quiz-meta:", true);
+  for(const k of keys){
+    const metaRaw = await sGet(k, true);
+    if(!metaRaw) continue;
+    let meta; try{ meta = JSON.parse(metaRaw); }catch(e){ continue; }
+    const qRaw = await sGet("quiz-questions:"+meta.id, true);
+    if(!qRaw) continue;
+    let questions; try{ questions = JSON.parse(qRaw); }catch(e){ continue; }
+    state.quizzes[meta.id] = { ...meta, questions };
+  }
+}
+function renderHome(){
+  const list = allQuizList();
+  return `
+  <div class="eyebrow">Beranda</div>
+  <h1 style="font-size:26px; margin-bottom:18px;">Halo, ${escapeHtml(state.user)} 👋</h1>
+  <div class="quiz-grid">
+    ${list.map((q,i)=>`
+      <div class="card quiz-card">
+        <div class="quiz-num">${String(i+1).padStart(2,'0')}</div>
+        <div class="quiz-info">
+          <h3>${escapeHtml(q.title)}</h3>
+          <div class="quiz-meta">${q.count} SOAL · ${escapeHtml(q.source)}${q.createdBy && q.source!=="Bawaan" ? " · oleh "+escapeHtml(q.createdBy) : ""}</div>
+        </div>
+        <div class="quiz-actions">
+          <button class="btn-ghost" data-board="${q.id}" style="padding:9px 14px; font-size:12.5px;">Papan Nilai</button>
+          <button class="btn-primary" data-start="${q.id}" style="padding:9px 16px; font-size:13px;">Kerjakan</button>
+        </div>
+      </div>
+    `).join("")}
+  </div>
+  <div class="card" style="margin-top:22px; text-align:center;">
+    <div class="eyebrow" style="margin-bottom:6px;">Punya materi lain?</div>
+    <p style="color:var(--text-soft); font-size:13.5px; margin:0 0 14px;">Unggah PDF materi atau kumpulan soal, dan sistem akan membuatkan soal pilihan ganda otomatis — bisa dikerjakan semua orang.</p>
+    <button class="btn-ghost" data-nav="upload">+ Buat Latihan dari PDF</button>
+  </div>`;
+}
+function bindHome(){
+  document.querySelectorAll("[data-start]").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      startQuiz(b.dataset.start);
+    });
+  });
+  document.querySelectorAll("[data-board]").forEach(b=>{
+    b.addEventListener("click", async ()=>{
+      state.leaderboardQuizId = b.dataset.board;
+      await loadLeaderboard(state.leaderboardQuizId);
+      state.view = "leaderboard";
+      render();
+    });
+  });
+  const u = document.querySelector('[data-nav="upload"]');
+  if(u) u.addEventListener("click", ()=>{ state.view="upload"; state.uploadStep="drop"; render(); });
+}
+
+function getQuizById(id){
+  if(id === ADMIN_QUIZ_ID) return { id, title:"Bahasa Indonesia — Bab 1: Teks Argumentasi", questions: BAB1_QUESTIONS };
+  return state.quizzes[id];
+}
+function startQuiz(id){
+  const quiz = getQuizById(id);
+  if(!quiz) return;
+  state.currentQuizId = id;
+  state.answers = {};
+  state.qIndex = 0;
+  state.reviewMode = false;
+  state.view = "quiz";
+  render();
+}
+
+/* ---------- QUIZ ---------- */
+function renderQuiz(){
+  const quiz = getQuizById(state.currentQuizId);
+  if(!quiz) return `<div class="empty">Kuis tidak ditemukan.</div>`;
+  const total = quiz.questions.length;
+  const i = state.qIndex;
+  const item = quiz.questions[i];
+  const answered = Object.keys(state.answers).length;
+  const chosen = state.answers[i];
+  return `
+  <div class="flex-between" style="margin-bottom:4px;">
+    <div class="eyebrow">${escapeHtml(quiz.title)}</div>
+    <div class="timer">Soal ${i+1} / ${total}</div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" style="width:${Math.round((answered/total)*100)}%"></div></div>
+  <div class="card">
+    ${item.passage ? `<div class="passage">${nl2br(item.passage)}</div>` : ""}
+    <div class="qhead">
+      <div class="qnum">${i+1}.</div>
+      <div class="qtext">${escapeHtml(item.q)}</div>
+    </div>
+    <div class="options">
+      ${["A","B","C","D","E"].map(k=>`
+        <div class="opt ${chosen===k?'selected':''}" data-opt="${k}">
+          <div class="bubble">${k}</div>
+          <div class="opt-text">${escapeHtml(item.o[k])}</div>
+        </div>
+      `).join("")}
+    </div>
+    <div class="quiz-toolbar">
+      <button class="btn-ghost" id="prevBtn" ${i===0?'disabled':''}>← Sebelumnya</button>
+      ${i < total-1
+        ? `<button class="btn-primary" id="nextBtn">Selanjutnya →</button>`
+        : `<button class="btn-primary" id="finishBtn">Selesai &amp; Kumpulkan</button>`}
+    </div>
+    <div class="jumpgrid">
+      ${quiz.questions.map((_,idx)=>`<button class="jumpbtn ${state.answers[idx]?'answered':''} ${idx===i?'current':''}" data-jump="${idx}">${idx+1}</button>`).join("")}
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:16px;">
+    <button class="btn-ghost" id="exitQuizBtn" style="font-size:12.5px; padding:7px 14px;">Keluar dari latihan ini</button>
+  </div>`;
+}
+function bindQuiz(){
+  const quiz = getQuizById(state.currentQuizId);
+  document.querySelectorAll("[data-opt]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      state.answers[state.qIndex] = el.dataset.opt;
+      render();
+    });
+  });
+  const prev = document.getElementById("prevBtn");
+  if(prev) prev.addEventListener("click", ()=>{ state.qIndex--; render(); });
+  const next = document.getElementById("nextBtn");
+  if(next) next.addEventListener("click", ()=>{ state.qIndex++; render(); });
+  const finish = document.getElementById("finishBtn");
+  if(finish) finish.addEventListener("click", ()=> submitQuiz());
+  document.querySelectorAll("[data-jump]").forEach(b=>{
+    b.addEventListener("click", ()=>{ state.qIndex = parseInt(b.dataset.jump,10); render(); });
+  });
+  const exitBtn = document.getElementById("exitQuizBtn");
+  if(exitBtn) exitBtn.addEventListener("click", ()=>{ state.view="home"; render(); });
+}
+
+async function submitQuiz(){
+  const quiz = getQuizById(state.currentQuizId);
+  let correct = 0;
+  const details = quiz.questions.map((item, idx)=>{
+    const chosen = state.answers[idx] || null;
+    const ok = chosen === item.a;
+    if(ok) correct++;
+    return { q:item.q, chosen, correctAns:item.a, ok, options:item.o };
+  });
+  const total = quiz.questions.length;
+  const percent = Math.round((correct/total)*100);
+  state.lastResult = { quizId: state.currentQuizId, quizTitle: quiz.title, correct, total, percent, details, timestamp: Date.now() };
+
+  const scoreKey = "score:" + state.currentQuizId + ":" + userKey(state.user).replace("roster:","");
+  await sSet(scoreKey, JSON.stringify({
+    username: state.user, quizId: state.currentQuizId, quizTitle: quiz.title,
+    score: correct, total, percent, timestamp: Date.now()
+  }), true);
+
+  state.view = "result";
+  render();
+}
+
+/* ---------- RESULT ---------- */
+function renderResult(){
+  const r = state.lastResult;
+  if(!r) return `<div class="empty">Belum ada hasil.</div>`;
+  return `
+  <div class="eyebrow" style="text-align:center;">Hasil Latihan</div>
+  <h1 style="text-align:center; font-size:22px;">${escapeHtml(r.quizTitle)}</h1>
+  <div class="stamp-wrap">
+    <div class="stamp">
+      <div class="score-num">${r.percent}</div>
+      <div class="score-label">Nilai</div>
+    </div>
+  </div>
+  <div class="result-summary">
+    <div><div class="big">${r.correct}</div><div class="lbl">Benar</div></div>
+    <div><div class="big">${r.total - r.correct}</div><div class="lbl">Salah</div></div>
+    <div><div class="big">${r.total}</div><div class="lbl">Total Soal</div></div>
+  </div>
+  <div class="flex-between" style="margin-bottom:6px;">
+    <button class="btn-ghost" data-nav="home">Kembali ke Beranda</button>
+    <button class="btn-primary" id="viewBoardBtn">Lihat Papan Nilai</button>
+  </div>
+  <div class="card" style="margin-top:18px;">
+    <div class="eyebrow" style="margin-bottom:10px;">Pembahasan</div>
+    ${r.details.map((d,idx)=>`
+      <div class="review-item">
+        <div style="font-size:14px; font-weight:500;">${idx+1}. ${escapeHtml(d.q)}</div>
+        <div class="your-ans ${d.ok?'right':'wrong'}">Jawaban kamu: ${d.chosen ? d.chosen+" — "+escapeHtml(d.options[d.chosen]) : "(tidak dijawab)"} ${d.ok ? "✓" : "✗"}</div>
+        ${!d.ok ? `<div class="correct-tag" style="color:var(--good);">Jawaban benar: ${d.correctAns} — ${escapeHtml(d.options[d.correctAns])}</div>` : ""}
+      </div>
+    `).join("")}
+  </div>`;
+}
+function bindResult(){
+  document.querySelectorAll('[data-nav="home"]').forEach(b=>b.addEventListener("click", ()=>{ state.view="home"; render(); }));
+  const vb = document.getElementById("viewBoardBtn");
+  if(vb) vb.addEventListener("click", async ()=>{
+    state.leaderboardQuizId = state.lastResult.quizId;
+    await loadLeaderboard(state.leaderboardQuizId);
+    state.view = "leaderboard";
+    render();
+  });
+}
+
+/* ---------- LEADERBOARD ---------- */
+async function loadLeaderboard(quizId){
+  const keys = await sList("score:"+quizId+":", true);
+  const rows = [];
+  for(const k of keys){
+    const v = await sGet(k, true);
+    if(!v) continue;
+    try{ rows.push(JSON.parse(v)); }catch(e){}
+  }
+  rows.sort((a,b)=> b.percent - a.percent || a.timestamp - b.timestamp);
+  state.leaderboardRows = rows;
+}
+function renderLeaderboard(){
+  const quiz = getQuizById(state.leaderboardQuizId);
+  const rows = state.leaderboardRows;
+  return `
+  <div class="eyebrow">Papan Nilai</div>
+  <h1 style="font-size:22px;">${quiz ? escapeHtml(quiz.title) : ""}</h1>
+  <div class="card">
+    ${rows.length === 0 ? `<div class="empty">Belum ada yang mengerjakan latihan ini.</div>` : `
+    <table>
+      <thead><tr><th>#</th><th>Nama</th><th>Skor</th><th>Benar</th><th>Waktu</th></tr></thead>
+      <tbody>
+        ${rows.map((r,i)=>`
+          <tr>
+            <td class="rank ${i===0?'top':''}">${i+1}</td>
+            <td>${escapeHtml(r.username)}${r.username===state.user?' <span style="color:var(--gold); font-size:11px;">(kamu)</span>':''}</td>
+            <td>${r.percent}</td>
+            <td>${r.score}/${r.total}</td>
+            <td style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--text-soft);">${fmtTime(r.timestamp)}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>`}
+  </div>
+  <div style="margin-top:16px;">
+    <button class="btn-ghost" data-nav="home">← Kembali ke Beranda</button>
+  </div>`;
+}
+function bindLeaderboard(){
+  document.querySelectorAll('[data-nav="home"]').forEach(b=>b.addEventListener("click", ()=>{ state.view="home"; render(); }));
+}
+
+/* ---------- VISITORS ---------- */
+function renderVisitors(){
+  const now = Date.now();
+  const online = state.visitors.filter(v => now - v.lastSeen < ONLINE_WINDOW_MS);
+  const offline = state.visitors.filter(v => now - v.lastSeen >= ONLINE_WINDOW_MS);
+  return `
+  <div class="eyebrow">Pengunjung</div>
+  <h1 style="font-size:24px;">Siapa Saja yang Berkunjung</h1>
+  <p style="color:var(--text-soft); font-size:13.5px; margin-top:-4px; margin-bottom:20px;">Daftar ini terbuka untuk semua pengguna. Status "online" berdasarkan aktivitas dalam 45 detik terakhir.</p>
+  <div class="card">
+    <div class="eyebrow" style="margin-bottom:10px;">Online sekarang (${online.length})</div>
+    ${online.length===0 ? `<div class="empty">Belum ada yang online selain kamu barangkali — coba muat ulang.</div>` :
+      online.map(v=>`
+        <div class="visitor-row">
+          <div class="visitor-name"><span class="dot"></span>${escapeHtml(v.name)}</div>
+          <div class="visitor-time">${timeAgo(v.lastSeen)}</div>
+        </div>`).join("")}
+  </div>
+  <div class="card">
+    <div class="eyebrow" style="margin-bottom:10px;">Pernah berkunjung (${offline.length})</div>
+    ${offline.length===0 ? `<div class="empty">Belum ada riwayat lain.</div>` :
+      offline.map(v=>`
+        <div class="visitor-row">
+          <div class="visitor-name"><span class="offline-dot"></span>${escapeHtml(v.name)}</div>
+          <div class="visitor-time">terakhir ${timeAgo(v.lastSeen)}</div>
+        </div>`).join("")}
+  </div>`;
+}
+function bindVisitors(){}
+
+/* ---------- UPLOAD / PDF -> QUIZ ---------- */
+function renderUpload(){
+  return `
+  <div class="eyebrow">Buat Latihan Baru</div>
+  <h1 style="font-size:24px;">Unggah PDF, Jadikan Soal Pilihan Ganda</h1>
+  <p style="color:var(--text-soft); font-size:13.5px; margin-top:-4px; margin-bottom:20px;">Tarik-lepas file PDF materi atau soal, sistem akan menyusun soal pilihan ganda otomatis. Latihan yang kamu terbitkan bisa dikerjakan semua orang.</p>
+  ${uploadStepBody()}`;
+}
+function uploadStepBody(){
+  if(state.uploadStep === "drop"){
+    return `
+    <div class="card">
+      <div class="dropzone" id="dropzone">
+        <div style="font-size:30px;">📄</div>
+        <div style="font-weight:600; color:var(--ink); margin-top:6px;">Tarik file PDF ke sini, atau klik untuk memilih</div>
+        <p>Ukuran disarankan di bawah 15 halaman untuk hasil terbaik.</p>
+        <input type="file" id="fileInput" accept="application/pdf" style="display:none;">
+      </div>
+      ${state.uploadError ? `<div class="err-box" style="margin-top:14px;">${escapeHtml(state.uploadError)}</div>` : ""}
+    </div>`;
+  }
+  if(state.uploadStep === "extracting"){
+    return `<div class="card" style="text-align:center; padding:44px 20px;"><span class="spinner"></span> <span style="margin-left:10px; color:var(--text-soft);">Membaca isi "${escapeHtml(state.uploadFileName)}"…</span></div>`;
+  }
+  if(state.uploadStep === "configure"){
+    return `
+    <div class="card">
+      <label class="field-label">Judul latihan</label>
+      <input type="text" id="titleInput" value="${escapeHtml(state.uploadTitle)}" placeholder="Contoh: Latihan Soal Bab 2 — Teks Eksposisi" style="margin-bottom:16px;">
+      <label class="field-label">Jumlah soal</label>
+      <div class="pill-row">
+        ${[10,15,20,25].map(n=>`<div class="pill ${state.uploadCount===n?'selected':''}" data-count="${n}">${n} soal</div>`).join("")}
+      </div>
+      <div class="small-muted" style="margin-bottom:16px;">Diambil dari ± ${state.uploadText.length.toLocaleString('id-ID')} karakter teks yang berhasil dibaca dari PDF.</div>
+      <button class="btn-primary" id="generateBtn">Buat Soal Otomatis</button>
+      <button class="btn-ghost" id="cancelUploadBtn" style="margin-left:8px;">Batal</button>
+      ${state.uploadError ? `<div class="err-box" style="margin-top:14px;">${escapeHtml(state.uploadError)}</div>` : ""}
+    </div>`;
+  }
+  if(state.uploadStep === "generating"){
+    return `<div class="card" style="text-align:center; padding:44px 20px;"><span class="spinner"></span> <span style="margin-left:10px; color:var(--text-soft);">Menyusun ${state.uploadCount} soal pilihan ganda…</span></div>`;
+  }
+  if(state.uploadStep === "preview"){
+    const qs = state.uploadQuestions || [];
+    return `
+    <div class="card">
+      <div class="flex-between" style="margin-bottom:10px;">
+        <div class="eyebrow">Pratinjau · ${qs.length} soal</div>
+      </div>
+      <div style="max-height:360px; overflow-y:auto; margin-bottom:16px;">
+        ${qs.map((q,i)=>`
+          <div class="preview-q">
+            <strong>${i+1}. ${escapeHtml(q.question)}</strong>
+            <div class="opts">${["A","B","C","D"].map(k=> q.options[k] ? `${k}. ${escapeHtml(q.options[k])}` : "").filter(Boolean).join("&nbsp;&nbsp;&nbsp;")}</div>
+            <div class="ans">Jawaban: ${escapeHtml(q.answer)}</div>
+          </div>
+        `).join("")}
+      </div>
+      <button class="btn-primary" id="publishBtn">Terbitkan ke Semua Orang</button>
+      <button class="btn-ghost" id="discardBtn" style="margin-left:8px;">Buang &amp; Ulangi</button>
+      ${state.uploadError ? `<div class="err-box" style="margin-top:14px;">${escapeHtml(state.uploadError)}</div>` : ""}
+    </div>`;
+  }
+  if(state.uploadStep === "saving"){
+    return `<div class="card" style="text-align:center; padding:44px 20px;"><span class="spinner"></span> <span style="margin-left:10px; color:var(--text-soft);">Menerbitkan latihan…</span></div>`;
+  }
+  if(state.uploadStep === "done"){
+    return `
+    <div class="card" style="text-align:center; padding:36px 20px;">
+      <div style="font-size:30px;">✅</div>
+      <h3 style="margin-top:10px;">Latihan berhasil diterbitkan!</h3>
+      <p style="color:var(--text-soft); font-size:13.5px;">Sekarang semua orang bisa mengerjakannya dari Beranda.</p>
+      <button class="btn-primary" data-nav="home" style="margin-top:8px;">Ke Beranda</button>
+    </div>`;
+  }
+  return "";
+}
+function bindUpload(){
+  document.querySelectorAll('[data-nav="home"]').forEach(b=>b.addEventListener("click", ()=>{ state.view="home"; render(); }));
+
+  const dz = document.getElementById("dropzone");
+  const fi = document.getElementById("fileInput");
+  if(dz){
+    dz.addEventListener("click", ()=> fi.click());
+    dz.addEventListener("dragover", e=>{ e.preventDefault(); dz.classList.add("drag"); });
+    dz.addEventListener("dragleave", ()=> dz.classList.remove("drag"));
+    dz.addEventListener("drop", e=>{
+      e.preventDefault(); dz.classList.remove("drag");
+      if(e.dataTransfer.files.length) handlePdfFile(e.dataTransfer.files[0]);
+    });
+  }
+  if(fi) fi.addEventListener("change", ()=>{ if(fi.files.length) handlePdfFile(fi.files[0]); });
+
+  document.querySelectorAll("[data-count]").forEach(p=>{
+    p.addEventListener("click", ()=>{ state.uploadCount = parseInt(p.dataset.count,10); render(); });
+  });
+  const titleInput = document.getElementById("titleInput");
+  if(titleInput) titleInput.addEventListener("input", ()=>{ state.uploadTitle = titleInput.value; });
+
+  const genBtn = document.getElementById("generateBtn");
+  if(genBtn) genBtn.addEventListener("click", generateQuizFromText);
+  const cancelBtn = document.getElementById("cancelUploadBtn");
+  if(cancelBtn) cancelBtn.addEventListener("click", ()=>{ state.uploadStep="drop"; render(); });
+  const discardBtn = document.getElementById("discardBtn");
+  if(discardBtn) discardBtn.addEventListener("click", ()=>{ state.uploadStep="drop"; state.uploadQuestions=null; render(); });
+  const pubBtn = document.getElementById("publishBtn");
+  if(pubBtn) pubBtn.addEventListener("click", publishQuiz);
+}
+
+async function handlePdfFile(file){
+  if(file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")){
+    state.uploadError = "Mohon unggah file berformat PDF.";
+    render();
+    return;
+  }
+  state.uploadFileName = file.name;
+  state.uploadTitle = file.name.replace(/\.pdf$/i,"");
+  state.uploadStep = "extracting";
+  state.uploadError = "";
+  render();
+  try{
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const buf = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({data: buf}).promise;
+    let text = "";
+    const maxPages = Math.min(pdf.numPages, 25);
+    for(let p=1; p<=maxPages; p++){
+      const page = await pdf.getPage(p);
+      const content = await page.getTextContent();
+      text += content.items.map(it=>it.str).join(" ") + "\n\n";
+      if(text.length > 40000) break;
+    }
+    text = text.trim();
+    if(text.length < 200){
+      state.uploadError = "Teks yang terbaca terlalu sedikit. Pastikan PDF berisi teks (bukan hasil pindai gambar).";
+      state.uploadStep = "drop";
+      render();
+      return;
+    }
+    state.uploadText = text.slice(0, 30000);
+    state.uploadStep = "configure";
+    render();
+  }catch(e){
+    state.uploadError = "Gagal membaca PDF. Coba file lain.";
+    state.uploadStep = "drop";
+    render();
+  }
+}
+
+async function generateQuizFromText(){
+  state.uploadStep = "generating";
+  state.uploadError = "";
+  render();
+  const prompt = `Kamu adalah pembuat soal ujian Bahasa Indonesia profesional. Berdasarkan TEKS SUMBER di bawah, buatlah ${state.uploadCount} soal pilihan ganda (4 opsi: A, B, C, D) bergaya soal SCBT/CAT sekolah Indonesia — jelas, tidak ambigu, dan jawabannya benar-benar bisa dipastikan dari teks sumber atau pengetahuan umum yang relevan.
+
+Balas HANYA dengan JSON array valid, tanpa teks lain, tanpa markdown code fence, dengan format persis seperti ini:
+[{"question":"...", "options":{"A":"...","B":"...","C":"...","D":"..."}, "answer":"A"}]
+
+TEKS SUMBER:
+"""
+${state.uploadText}
+"""`;
+  try{
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 4000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await response.json();
+    let raw = (data.content || []).map(c => c.text || "").join("");
+    raw = raw.trim().replace(/^```json/i,"").replace(/^```/,"").replace(/```$/,"").trim();
+    const firstBracket = raw.indexOf("[");
+    const lastBracket = raw.lastIndexOf("]");
+    if(firstBracket >= 0 && lastBracket > firstBracket) raw = raw.slice(firstBracket, lastBracket+1);
+    const parsed = JSON.parse(raw);
+    const clean = parsed.filter(q => q && q.question && q.options && q.answer).map(q=>({
+      question: String(q.question),
+      options: { A:String(q.options.A||""), B:String(q.options.B||""), C:String(q.options.C||""), D:String(q.options.D||"") },
+      answer: String(q.answer).trim().toUpperCase().slice(0,1)
+    }));
+    if(clean.length === 0) throw new Error("empty");
+    state.uploadQuestions = clean;
+    state.uploadStep = "preview";
+    render();
+  }catch(e){
+    state.uploadError = "Gagal membuat soal otomatis. Coba lagi atau gunakan PDF dengan teks lebih jelas.";
+    state.uploadStep = "configure";
+    render();
+  }
+}
+
+async function publishQuiz(){
+  state.uploadStep = "saving";
+  render();
+  const id = "custom-" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  const title = (state.uploadTitle || state.uploadFileName || "Latihan Baru").trim();
+  const questions = state.uploadQuestions.map(q => ({
+    q: q.question,
+    o: q.options,
+    a: q.answer
+  }));
+  const meta = { id, title, createdBy: state.user, createdAt: Date.now() };
+  await sSet("quiz-meta:"+id, JSON.stringify(meta), true);
+  await sSet("quiz-questions:"+id, JSON.stringify(questions), true);
+  state.quizzes[id] = { ...meta, questions };
+  state.uploadStep = "done";
+  render();
+}
+
+/* ---------- boot ---------- */
+render();
+</script>
+</body>
+</html>
